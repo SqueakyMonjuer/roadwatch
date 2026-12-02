@@ -1,6 +1,6 @@
 // Edit WORKER_URL after you deploy the Cloudflare Worker (see README).
 // It can also be changed in the app: Menu -> Settings -> Worker address.
-export const WORKER_URL = "";
+export const WORKER_URL = "https://roadwatch.squeakymonjuer.workers.dev";
 
 export const DEFAULTS = {
   voice: true,

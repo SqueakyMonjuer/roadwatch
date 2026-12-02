@@ -8,15 +8,15 @@ crons = ["7 * * * *"]
 
 [vars]
 # Fill these in (see README):
-GITHUB_REPO = "YOUR-GITHUB-NAME/roadwatch"
-PAGES_URL = "https://YOUR-GITHUB-NAME.github.io/roadwatch"
+GITHUB_REPO = "SqueakyMonjuer/roadwatch"
+PAGES_URL = "https://squeakymonjuer.github.io/roadwatch"
 # Comma separated list of allowed web origins, or * for any.
-ALLOW_ORIGIN = "https://YOUR-GITHUB-NAME.github.io"
+ALLOW_ORIGIN = "https://squeakymonjuer.github.io"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "roadwatch"
-database_id = "PASTE-ID-FROM-wrangler-d1-create"
+database_id = "3a630d12-d566-46dd-8060-8bc3e743a457"
 
 # Secrets (set with `npx wrangler secret put NAME`):
 #   GH_TOKEN     fine-grained GitHub token, this repo only, "Contents: read and write" (starts rebuilds)
