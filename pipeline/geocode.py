@@ -481,11 +481,11 @@ def section_corridor(ix, rec, roads, min_w=5000):
     """
     places = clean_places(rec.get("places") or [], rec.get("road") or "")
     if len(places) < 2 or rec.get("near"):
-        return None
+        return None, None
     a, b = place_centre(ix, places[0], roads), place_centre(ix, places[-1], roads)
     print(f"  section {rec['id']}: {places[0]} -> {a}, {places[-1]} -> {b}")
     if not a or not b or haversine(*a, *b) < 500:
-        return None
+        return None, None
     d = haversine(*a, *b)
     w = max(min_w, 0.35 * d)
     axis = LineString([(a[1], a[0]), (b[1], b[0])])
@@ -497,7 +497,7 @@ def section_corridor(ix, rec, roads, min_w=5000):
         (x0, y0), (x1, y1) = axis.coords
         dx, dy = (x1 - x0) * f, (y1 - y0) * f
         axis = LineString([(x0 - dx, y0 - dy), (x1 + dx, y1 + dy)])
-    return axis.buffer(m2deg(w), cap_style=2)
+    return axis.buffer(m2deg(w), cap_style=2), axis
 
 
 SYN = ("Highway", "Motorway", "Freeway")
@@ -513,20 +513,31 @@ def name_variants(roads):
     return [x for x in dict.fromkeys(out) if x not in roads]
 
 
-def coverage(ix, ids, corr):
-    """Share of the corridor's length that the given ways cover, 0..1."""
-    if not ids:
+def coverage(ix, ids, corr, axis):
+    """Share of the section axis that the given ways cover, 0..1.
+
+    Each road piece covers the stretch of the axis it runs beside. Overlapping
+    stretches count once, so two short bits at the ends do not count as full cover.
+    """
+    if not ids or axis is None or axis.length == 0:
         return 0.0
     g = clip_lines(ix, ids, corr)
     if g is None or g.is_empty:
         return 0.0
-    # the corridor is a flat-ended buffer of its axis; measure along the long side
-    mrr = corr.minimum_rotated_rectangle
-    xs = list(mrr.exterior.coords)
-    e1, e2 = LineString(xs[0:2]), LineString(xs[1:3])
-    axis = e1 if e1.length > e2.length else e2
-    ps = [axis.project(Point(c)) for ln in (getattr(g, "geoms", None) or [g]) for c in ln.coords]
-    return (max(ps) - min(ps)) / axis.length if ps else 0.0
+    spans = []
+    for ln in (getattr(g, "geoms", None) or [g]):
+        ps = [axis.project(Point(c)) for c in ln.coords]
+        spans.append((min(ps), max(ps)))
+    spans.sort()
+    total, (a, b) = 0.0, spans[0]
+    for x, y in spans[1:]:
+        if x > b:
+            total += b - a
+            a, b = x, y
+        else:
+            b = max(b, y)
+    total += b - a
+    return min(1.0, total / axis.length)
 
 
 def geocode_record(ix, rec):
@@ -579,7 +590,7 @@ def geocode_record(ix, rec):
             major_only = True
 
     if kind == "tunnel":
-        corr = section_corridor(ix, rec, roads, min_w=1500)
+        corr, _ = section_corridor(ix, rec, roads, min_w=1500)
         if corr is not None:  # tunnel section between two named places
             region = corr
         ids, _ = ix.ways_for(roads, region)
@@ -655,17 +666,17 @@ def geocode_record(ix, rec):
         out["flags"].append("approx")
 
     if kind == "p2p" and region is not None:
-        corr = section_corridor(ix, rec, roads)
+        corr, axis = section_corridor(ix, rec, roads)
         if corr is not None:  # two known ends: the road between the two place centres
             ids2, _ = ix.ways_for(roads, corr)
             ids2 = [i for i in ids2 if not str(ix.meta[i][1]).endswith("_link")]
-            cov = coverage(ix, ids2, corr)
+            cov = coverage(ix, ids2, corr, axis)
             if cov < 0.7:
                 # wrong name on the map? ('Pacific Highway' listed, 'Pacific Motorway' mapped)
                 for alt in name_variants(roads):
                     ids3, _ = ix.ways_for([alt], corr)
                     ids3 = [i for i in ids3 if not str(ix.meta[i][1]).endswith("_link")]
-                    cov3 = coverage(ix, ids3, corr)
+                    cov3 = coverage(ix, ids3, corr, axis)
                     if cov3 > cov + 0.15:
                         ids2, cov = ids3, cov3
                         out["matched"] = alt
