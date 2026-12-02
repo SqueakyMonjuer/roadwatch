@@ -507,8 +507,8 @@ def name_variants(roads):
     out = []
     for r in roads:
         for a in SYN:
-            if re.search(rf"{a}", r, re.I):
-                out += [re.sub(rf"{a}", b, r, flags=re.I) for b in SYN if b != a]
+            if re.search(rf"\b{a}\b", r, re.I):
+                out += [re.sub(rf"\b{a}\b", b, r, flags=re.I) for b in SYN if b != a]
     return [x for x in dict.fromkeys(out) if x not in roads]
 
 
