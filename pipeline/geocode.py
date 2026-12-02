@@ -483,6 +483,7 @@ def section_corridor(ix, rec, roads, min_w=5000):
     if len(places) < 2 or rec.get("near"):
         return None
     a, b = place_centre(ix, places[0], roads), place_centre(ix, places[-1], roads)
+    print(f"  section {rec['id']}: {places[0]} -> {a}, {places[-1]} -> {b}")
     if not a or not b or haversine(*a, *b) < 500:
         return None
     d = haversine(*a, *b)
@@ -668,9 +669,11 @@ def geocode_record(ix, rec):
                     if cov3 > cov + 0.15:
                         ids2, cov = ids3, cov3
                         out["matched"] = alt
-            if ids2:
+            print(f"p2p {rec['id']}: corridor coverage {cov:.2f}" + (f" via {out['matched']}" if out.get("matched") else ""))
+            if ids2 and cov >= 0.5:
                 ids, region = ids2, corr
-            else:
+            else:  # the corridor found too little: fall back to the places' outlines
+                out.pop("matched", None)
                 region = region.convex_hull.buffer(m2deg(1500))
                 ids, _ = ix.ways_for(roads, region)
         else:
