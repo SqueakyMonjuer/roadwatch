@@ -97,10 +97,11 @@ The first CI build has not been run yet. If Xcode reports an error, the log in t
 | QLD | Open Data Portal: mobile + trailer sites (last refreshed 2019–2022) | CKAN API |
 | QLD | TMR RTI release 5795 (2025): full site register, 4,100+ sites | PDF. Set `RW_QLD_RTI_URL` when a newer release appears |
 | NSW | TfNSW Open Data: fixed + red-light cameras with GPS, mobile list | CKAN API |
-| NSW | transport.nsw.gov.au current PDF lists (fixed, red-light, mobile) | **Manual**, see below |
+| NSW | transport.nsw.gov.au current PDF lists (fixed, school-zone fixed, red-light, mobile, average speed) | **Manual**, see below |
 | VIC | vic.gov.au approved mobile camera locations (monthly) | Newest .xlsx link on the page |
 | VIC | vic.gov.au phone + seatbelt camera locations (monthly) | Newest .xlsx link |
 | VIC | DataVic fixed camera locations | CKAN API |
+| VIC | Average speed: Victoria publishes no section ends, only that the Hume Freeway and Peninsula Link fixed cameras also enforce average speed. The zone runs from the first official camera site on that road to the last (marked approximate). | Derived from the fixed list |
 | All | OpenStreetMap camera nodes and average-speed zones | Geofabrik extract (weekly) |
 
 On the full data, every listed site is placed except one: QLD 4,409 of 4,409, NSW 3,597 of 3,597, VIC 2,768 of 2,769. About 120 positions are approximate (flagged in the app), and 30 are known only to their suburb (shown as a ring). The one site not placed is "Murray Valley Highway, Pederick" (VIC). No place called Pederick could be found on that highway, so it is not guessed. Unplaced sites are listed in `data/missing-<STATE>.json` and under **Menu → Data and sources** in the app.
@@ -110,7 +111,7 @@ On the full data, every listed site is placed except one: QLD 4,409 of 4,409, NS
 
 ### Manual files (NSW)
 transport.nsw.gov.au blocks automated downloads, and the pipeline respects that. Without these files, NSW uses the open-data lists (2021–22). For the current lists:
-1. In a browser, download the latest *fixed speed cameras*, *red-light speed cameras* and *mobile speed camera locations* PDFs from transport.nsw.gov.au (Road safety → Speeding → Enforcement cameras).
+1. In a browser, download the latest *fixed speed cameras*, *fixed speed cameras – school zones*, *red-light speed cameras*, *average speed cameras* and *mobile speed camera locations* PDFs from transport.nsw.gov.au (Road safety → Speeding → Enforcement cameras). Keep the file names; the pipeline finds each list by name (`crs_fixed_speed_cameras…`, `…school zones…`, `crs_red_light_speed_cameras…`, `crs_average_speed_cameras…`, `crs_mobile_speed_cameras…`). Delete the older file of the same kind.
 2. In GitHub, open the `manual/` folder → **Add file → Upload files** → commit. The next build uses them; newest file wins. Do this when NSW updates the lists, a few times a year.
 
 The same folder also works for any other source that starts failing.
