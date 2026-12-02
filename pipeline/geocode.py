@@ -454,6 +454,41 @@ def closest_named_road(ix, rec, region, out):
     return ids
 
 
+def place_centre(ix, name, roads):
+    """Centre of a named place, as (lat, lon). Prefer a place node near the road."""
+    n = norm_place(name)
+    nodes = ix.places.get(n, [])
+    if not nodes:
+        res = process.extractOne(n, ix.place_keys, scorer=fuzz.ratio, score_cutoff=90) if n else None
+        nodes = ix.places.get(res[0], []) if res else []
+    rank = {"city": 0, "town": 1, "village": 2, "suburb": 3, "hamlet": 4, "locality": 5}
+    near = [nd for nd in nodes if ix.ways_for(roads, circle(nd[0], nd[1], 10000))[0]]
+    if near:
+        la, lo = min(near, key=lambda nd: rank.get(nd[2], 9))[:2]
+        return la, lo
+    geoms = [g for g in ix.place_geoms(name) if ix.ways_for(roads, g)[0]]
+    if geoms:
+        c = unary_union(geoms).centroid
+        return c.y, c.x
+    return None
+
+
+def section_corridor(ix, rec, roads, min_w=5000):
+    """Area between the first and last listed place, with flat ends at the place centres.
+
+    A section 'between A and B' then stops at A and B, even when the
+    places are big rural localities. None if either end is unknown.
+    """
+    places = clean_places(rec.get("places") or [], rec.get("road") or "")
+    if len(places) < 2 or rec.get("near"):
+        return None
+    a, b = place_centre(ix, places[0], roads), place_centre(ix, places[-1], roads)
+    if not a or not b or haversine(*a, *b) < 500:
+        return None
+    w = max(min_w, 0.35 * haversine(*a, *b))
+    return LineString([(a[1], a[0]), (b[1], b[0])]).buffer(m2deg(w), cap_style=2)
+
+
 def geocode_record(ix, rec):
     roads = [rec["road"]] + list(rec.get("alt_roads") or [])
     kind, typ = rec["kind"], rec["type"]
@@ -499,11 +534,14 @@ def geocode_record(ix, rec):
             major_only = True
 
     if kind == "tunnel":
+        corr = section_corridor(ix, rec, roads, min_w=1500)
+        if corr is not None:  # tunnel section between two named places
+            region = corr
         ids, _ = ix.ways_for(roads, region)
         tun = [i for i in ids if ix.meta[i][4]]
         if not tun:
             # 'WestConnex M4-M8 Link Tunnel', 'Rozelle Interchange': tunnels in the area sharing a word or route number
-            area = region.buffer(m2deg(3000)) if region is not None else None
+            area = (region if corr is not None else region.buffer(m2deg(3000))) if region is not None else None
             if area is not None:
                 words = set(re.findall(r"\b[amb]\d+\b|[a-z]{4,}", norm_road(rec["road"]))) - {"tunnel", "link", "interchange", "westconnex", "between", "road"}
                 cand = [i for i in ix.in_region(ix.ids_in_box(area), area) if ix.meta[i][4] and ix.meta[i][1] in MAJOR | {"secondary"}]
@@ -511,7 +549,7 @@ def geocode_record(ix, rec):
                 if tun and not (words & set(" ".join(n for i in tun for n in ix.meta[i][2]).split())):
                     out["flags"].append("approx")
         tun = tun or ids
-        lines = to_latlon_lines(clip_lines(ix, tun, None))
+        lines = to_latlon_lines(clip_lines(ix, tun, corr))
         return {**out, "lines": lines} if lines else None
 
     ids, score = ix.ways_for(roads, region)
@@ -572,8 +610,18 @@ def geocode_record(ix, rec):
         out["flags"].append("approx")
 
     if kind == "p2p" and region is not None:
-        region = region.convex_hull.buffer(m2deg(1500))
-        ids, _ = ix.ways_for(roads, region)
+        corr = section_corridor(ix, rec, roads)
+        if corr is not None:  # two known ends: the road between the two place centres
+            ids2, _ = ix.ways_for(roads, corr)
+            ids2 = [i for i in ids2 if not str(ix.meta[i][1]).endswith("_link")]
+            if ids2:
+                ids, region = ids2, corr
+            else:
+                region = region.convex_hull.buffer(m2deg(1500))
+                ids, _ = ix.ways_for(roads, region)
+        else:
+            region = region.convex_hull.buffer(m2deg(1500))
+            ids, _ = ix.ways_for(roads, region)
 
     geom = clip_lines(ix, ids, region)
     lines = to_latlon_lines(geom)
