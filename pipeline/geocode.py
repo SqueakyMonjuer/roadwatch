@@ -485,15 +485,59 @@ def section_corridor(ix, rec, roads, min_w=5000):
     a, b = place_centre(ix, places[0], roads), place_centre(ix, places[-1], roads)
     if not a or not b or haversine(*a, *b) < 500:
         return None
-    w = max(min_w, 0.35 * haversine(*a, *b))
-    return LineString([(a[1], a[0]), (b[1], b[0])]).buffer(m2deg(w), cap_style=2)
+    d = haversine(*a, *b)
+    w = max(min_w, 0.35 * d)
+    axis = LineString([(a[1], a[0]), (b[1], b[0])])
+    want = (rec.get("length_km") or 0) * 1000
+    if want > d * 1.25:
+        # the listed ends are closer together than the section is long (NorthConnex):
+        # stretch both ends evenly to the listed length
+        f = (want - d) / 2 / d
+        (x0, y0), (x1, y1) = axis.coords
+        dx, dy = (x1 - x0) * f, (y1 - y0) * f
+        axis = LineString([(x0 - dx, y0 - dy), (x1 + dx, y1 + dy)])
+    return axis.buffer(m2deg(w), cap_style=2)
+
+
+SYN = ("Highway", "Motorway", "Freeway")
+
+
+def name_variants(roads):
+    """'Pacific Highway' -> also 'Pacific Motorway', 'Pacific Freeway'."""
+    out = []
+    for r in roads:
+        for a in SYN:
+            if re.search(rf"{a}", r, re.I):
+                out += [re.sub(rf"{a}", b, r, flags=re.I) for b in SYN if b != a]
+    return [x for x in dict.fromkeys(out) if x not in roads]
+
+
+def coverage(ix, ids, corr):
+    """Share of the corridor's length that the given ways cover, 0..1."""
+    if not ids:
+        return 0.0
+    g = clip_lines(ix, ids, corr)
+    if g is None or g.is_empty:
+        return 0.0
+    # the corridor is a flat-ended buffer of its axis; measure along the long side
+    mrr = corr.minimum_rotated_rectangle
+    xs = list(mrr.exterior.coords)
+    e1, e2 = LineString(xs[0:2]), LineString(xs[1:3])
+    axis = e1 if e1.length > e2.length else e2
+    ps = [axis.project(Point(c)) for ln in (getattr(g, "geoms", None) or [g]) for c in ln.coords]
+    return (max(ps) - min(ps)) / axis.length if ps else 0.0
 
 
 def geocode_record(ix, rec):
     roads = [rec["road"]] + list(rec.get("alt_roads") or [])
     kind, typ = rec["kind"], rec["type"]
-    out = {"id": rec["id"], "type": typ, "flags": []}
+    out = {"id": rec["id"], "type": typ, "flags": ["approx"] if rec.get("approx") else []}
     region = region_for(ix, rec, roads)
+    if kind == "p2p" and rec.get("length_km") and len(clean_places(rec.get("places") or [], rec["road"])) == 1:
+        # one place only ('Newell Highway, Tomingley'): the listed length around its centre
+        c = place_centre(ix, rec["places"][0], roads)
+        if c:
+            region = circle(c[0], c[1], rec["length_km"] * 500 + 1000)
 
     if rec.get("pts"):  # coordinates given by the source
         pts = [tuple(p) for p in rec["pts"]]
@@ -614,6 +658,16 @@ def geocode_record(ix, rec):
         if corr is not None:  # two known ends: the road between the two place centres
             ids2, _ = ix.ways_for(roads, corr)
             ids2 = [i for i in ids2 if not str(ix.meta[i][1]).endswith("_link")]
+            cov = coverage(ix, ids2, corr)
+            if cov < 0.7:
+                # wrong name on the map? ('Pacific Highway' listed, 'Pacific Motorway' mapped)
+                for alt in name_variants(roads):
+                    ids3, _ = ix.ways_for([alt], corr)
+                    ids3 = [i for i in ids3 if not str(ix.meta[i][1]).endswith("_link")]
+                    cov3 = coverage(ix, ids3, corr)
+                    if cov3 > cov + 0.15:
+                        ids2, cov = ids3, cov3
+                        out["matched"] = alt
             if ids2:
                 ids, region = ids2, corr
             else:

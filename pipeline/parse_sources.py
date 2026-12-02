@@ -418,9 +418,11 @@ def nsw_avg():
         places = [p for p in re.split(r"\s+(?:and|to)\s+", sec) if p]
         places = [x for p in places for x in split_places(p)]
         tunnel = bool(re.search(r"tunnel|interchange|connex", road_txt, re.I))
+        length = float(cells[3]) if len(cells) > 3 and re.match(r"^\d+(\.\d+)?$", cells[3]) else None
+        # ends come from town names, not camera sites: shown as approximate
         add(id=f"nsw:avg:{num}", state="NSW", type="average_speed", src="nsw_avg_pdf",
             label=f"{clean(road_txt)}, {section.strip()}", road=road, alt_roads=alt, places=places,
-            kind="tunnel" if tunnel else "p2p")
+            kind="tunnel" if tunnel else "p2p", length_km=length, approx=True)
 
 
 def nsw_mobile():
