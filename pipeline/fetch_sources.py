@@ -16,7 +16,9 @@ from common import RAW, ROOT, get, read_json, sha, write_json
 # Files you download yourself in a browser go here (any file name that matches).
 MANUAL = ROOT / "manual"
 MANUAL_PATTERNS = {
-    "nsw_fixed_pdf": r"crs_fixed_speed_cameras.*\.pdf$",
+    "nsw_fixed_pdf": r"crs_fixed_speed_cameras(?!.*school).*\.pdf$",
+    "nsw_school_pdf": r"school.?zones?.*\.pdf$",
+    "nsw_avg_pdf": r"crs_average_speed.*\.pdf$",
     "nsw_rlsc_pdf": r"crs_red_light_speed_cameras.*\.pdf$",
     "nsw_mobile_pdf": r"crs_mobile_speed_cameras.*\.pdf$",
     "qld_rti_pdf": r"rti.*\.pdf$",
@@ -95,7 +97,13 @@ SOURCES = [
      lambda: ckan_resource(NSW_CKAN, "nsw-speed-cameras", r"Mobile|mobile-speed")),
     ("nsw_fixed_pdf", "NSW", "pdf",
      lambda: page_link("https://www.transport.nsw.gov.au/roadsafety/topics-tips/speeding/enforcement-cameras",
-                       r"crs_fixed_speed_cameras[^/]*\.pdf$")),
+                       r"crs_fixed_speed_cameras(?![^/]*school)[^/]*\.pdf$")),
+    ("nsw_school_pdf", "NSW", "pdf",
+     lambda: page_link("https://www.transport.nsw.gov.au/roadsafety/topics-tips/speeding/enforcement-cameras",
+                       r"school[^/]*zone[^/]*\.pdf$")),
+    ("nsw_avg_pdf", "NSW", "pdf",
+     lambda: page_link("https://www.transport.nsw.gov.au/roadsafety/topics-tips/speeding/enforcement-cameras",
+                       r"crs_average_speed[^/]*\.pdf$")),
     ("nsw_rlsc_pdf", "NSW", "pdf",
      lambda: page_link("https://www.transport.nsw.gov.au/roadsafety/topics-tips/speeding/enforcement-cameras",
                        r"crs_red_light_speed_cameras[^/]*\.pdf$")),

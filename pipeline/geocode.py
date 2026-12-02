@@ -30,6 +30,14 @@ ZONE_TYPES = {"mobile_speed", "trailer", "school_trailer", "roadworks_camera", "
               "average_speed", "tunnel_speed"}
 MAJOR = {"motorway", "trunk", "primary", "motorway_link", "trunk_link"}
 
+# Roads where the official fixed cameras also enforce average speed, but no section
+# ends are published. The zone runs along the road from the first official camera
+# site to the last. Source: vic.gov.au/fixed-digital-road-safety-camera-locations
+# (updated 6 Nov 2026): Hume Freeway and Peninsula Link enforce average speed in both directions.
+AVG_FROM_SITES = {
+    "VIC": {"vic_fixed_xlsx": ["Hume Freeway", "Peninsula Link"]},
+}
+
 
 def m2deg(m):
     return m / DEG
@@ -585,11 +593,31 @@ def geocode_record(ix, rec):
     return out
 
 
+def zone_from_sites(ix, road, pts):
+    """The named road from the first camera site to the last, as lat/lon lines."""
+    pts = list(dict.fromkeys((round(la, 5), round(lo, 5)) for la, lo in pts))
+    if len(pts) < 2:
+        return None
+    # order the sites along the road: project onto the line between the two farthest sites
+    a, b = max(((p, q) for p in pts for q in pts), key=lambda pq: haversine(*pq[0], *pq[1]))
+    axis = LineString([(a[1], a[0]), (b[1], b[0])])
+    pts.sort(key=lambda p: axis.project(Point(p[1], p[0])))
+    path = LineString([(lo, la) for la, lo in pts])
+    # flat ends, so the zone stops at the first and last site
+    corridor = path.buffer(m2deg(2500), cap_style=2)
+    ids, _ = ix.ways_for([road], corridor)
+    ids = [i for i in ids if ix.meta[i][1] in MAJOR]
+    lines = to_latlon_lines(clip_lines(ix, ids, corridor))
+    return lines or None
+
+
 def run(state, records=None):
     ix = Index(BUILD / "osm" / f"{state}.pkl")
     records = records if records is not None else read_json(BUILD / "records.json", [])
     recs = [r for r in records if r["state"] == state and r.get("status") != "removed"]
     done, missing = [], []
+    site_roads = {src: {norm_road(x): x for x in roads} for src, roads in AVG_FROM_SITES.get(state, {}).items()}
+    sites = defaultdict(list)  # road name -> official camera points on it
     for r in recs:
         ov = OVERRIDES.get(r["id"]) or OVERRIDES.get(r["label"])
         if ov and not (ov.get("pts") or ov.get("lines")):
@@ -628,6 +656,17 @@ def run(state, records=None):
             if "osm" not in g["flags"]:
                 g["flags"].append("osm")
         done.append(g)
+        rn = site_roads.get(r["src"], {}).get(norm_road(r["road"]))
+        if rn and r["type"] in POINT_TYPES and g.get("pts") and "area" not in g["flags"]:
+            sites[rn] += g["pts"]
+
+    for road, pts in sites.items():
+        z = zone_from_sites(ix, road, pts)
+        if z:
+            done.append({"id": f"{state.lower()}:avg:{norm_road(road).replace(' ', '-')}", "type": "average_speed",
+                         "lines": z, "label": f"{road} average speed zone (between official camera sites)",
+                         "src": next(s_ for s_, m in site_roads.items() if norm_road(road) in m),
+                         "flags": ["approx"]})
 
     # OpenStreetMap cameras that no official list covers
     extra = 0
@@ -648,10 +687,16 @@ def run(state, records=None):
         extra += 1
 
     # average speed zones mapped in OSM as enforcement relations
+    official = [LineString([(lo, la) for la, lo in ln]) for g in done if g["type"] == "average_speed"
+                for ln in g.get("lines") or [] if len(ln) >= 2]
+    official = unary_union(official) if official else None
     for rel in ix.d["rels"]:
         if rel["kind"] != "average" or not (rel.get("from") and rel.get("to")):
             continue
         a, b = rel["from"][0], rel["to"][0]
+        # an official list already has this zone: skip the OSM copy
+        if official is not None and all(official.distance(Point(p[1], p[0])) < m2deg(1500) for p in (a, b)):
+            continue
         corridor = LineString([(a[1], a[0]), (b[1], b[0])]).buffer(m2deg(200))
         x0, y0, x1, y1 = corridor.bounds
         ids = [i for i in range(len(ix.meta)) if ix.meta[i][1] in MAJOR | {"secondary"}

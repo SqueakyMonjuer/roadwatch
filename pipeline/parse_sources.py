@@ -351,6 +351,78 @@ def nsw_rlsc():
         add(**rec)
 
 
+def nsw_school():
+    """Fixed speed cameras in school zones. NSW lists these in their own PDF.
+
+    Columns: LOCATION | ROAD ('X Road, between A and B') | SCHOOLS NEAR CAMERA / COMMENT.
+    A site that is also in the main fixed list only gets the school flag.
+    """
+    pdf = RAW / "nsw_school_pdf.pdf"
+    if not pdf.exists():
+        return
+    csvrows = nsw_coords_csv("nsw_fixed_csv")
+    byk = {_nsw_key(r["place"], r["road"]): r for r in csvrows}
+    # fixed list labels are 'road, place'
+    fixed = {_nsw_key(r["label"].rsplit(",", 1)[-1].strip(), r["label"].rsplit(",", 1)[0]): r
+             for r in records if r["state"] == "NSW" and r["type"] == "fixed_speed"}
+    for i, cells in enumerate(_pdf_rows(pdf)):
+        if cells[0].upper() == "LOCATION" or len(cells) < 2:
+            continue
+        place, road = cells[0], cells[1]
+        note = cells[2] if len(cells) > 2 else ""
+        removed = bool(re.search(r"removed|decommission", note, re.I))
+        k = _nsw_key(place, road)
+        old = fixed.get(k)
+        if old:  # already listed as a fixed camera
+            old["school"] = True
+            continue
+        c = byk.get(k) or next((v for kk, v in byk.items() if kk[1] == k[1] and kk[0][:6] == k[0][:6]), None)
+        base = dict(id=f"nsw:sz:{i}", state="NSW", type="fixed_speed", src="nsw_school_pdf",
+                    label=f"{road}, {place}", places=split_places(place), school=True,
+                    status="removed" if removed else "active", note=note or None)
+        if c and c["pts"]:
+            base["pts"] = c["pts"]
+        m = re.match(r"(.+?),\s*between\s+(.+?)\s+and\s+(.+?)$", road, re.I)
+        if m:
+            add(**base, road=m.group(1), cross=[m.group(2), m.group(3)], kind="between")
+        else:
+            add(**base, road=road, kind="road")
+
+
+ROAD_WORD = r"\b(Highway|Motorway|Freeway|Road|Drive|Way|Tunnel|Link|Interchange|Connex|M\d+)\b"
+
+
+def nsw_avg():
+    """Average speed (point-to-point) sections. NSW lists them in one PDF table.
+
+    Columns: number | road | section ('Between A and B', 'A to B', or one town) | length km | start date.
+    Rows marked 'Planning stage' are not enforced yet and are skipped.
+    """
+    pdf = RAW / "nsw_avg_pdf.pdf"
+    if not pdf.exists():
+        return
+    for cells in _pdf_rows(pdf):
+        if len(cells) < 3 or not re.match(r"^\d+$", cells[0]):  # header and planning-stage rows have no number
+            continue
+        if "planning" in " ".join(cells).lower():
+            continue
+        num, road_txt, section = cells[0], cells[1], cells[2]
+        # 'M1 (Pacific Motorway)', 'Blackwall Drive (formerly Pacific Highway) to Langs Way'
+        inner = [re.sub(r"^formerly\s+", "", x, flags=re.I) for x in re.findall(r"\(([^)]*)\)", road_txt)]
+        outer = [x.strip(" .") for x in re.split(r"\s+to\s+", re.sub(r"\(.*?\)", " ", road_txt)) if x.strip(" .")]
+        names = [clean(x) for x in outer + inner if clean(x)]
+        named = [x for x in names if re.search(ROAD_WORD, x, re.I) and not re.match(r"^M\d+$", x)]
+        road = named[0] if named else names[0]
+        alt = [x for x in names if x != road]
+        sec = re.sub(r"^between\s+", "", section.strip(), flags=re.I)
+        places = [p for p in re.split(r"\s+(?:and|to)\s+", sec) if p]
+        places = [x for p in places for x in split_places(p)]
+        tunnel = bool(re.search(r"tunnel|interchange|connex", road_txt, re.I))
+        add(id=f"nsw:avg:{num}", state="NSW", type="average_speed", src="nsw_avg_pdf",
+            label=f"{clean(road_txt)}, {section.strip()}", road=road, alt_roads=alt, places=places,
+            kind="tunnel" if tunnel else "p2p")
+
+
 def nsw_mobile():
     pdf = RAW / "nsw_mobile_pdf.pdf"
     items = []
@@ -496,7 +568,7 @@ def vic_fixed():
 
 
 PARSERS = [qld_fixed_html, qld_mobile_csv, qld_trailer_csv, qld_rti_pdf,
-           nsw_fixed, nsw_rlsc, nsw_mobile, vic_mobile, vic_dds, vic_fixed]
+           nsw_fixed, nsw_school, nsw_rlsc, nsw_avg, nsw_mobile, vic_mobile, vic_dds, vic_fixed]
 
 
 def main():
