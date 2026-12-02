@@ -1,0 +1,17 @@
+node_modules/
+worker/node_modules/
+worker/.wrangler/
+build/
+site/
+tools/basemaps-assets/
+tools/pmtiles
+tools/*.tgz
+tools/LICENSE
+tools/README.md
+__pycache__/
+*.pyc
+.DS_Store
+ios/build/
+ios/Payload/
+ios/*.xcodeproj/
+*.ipa

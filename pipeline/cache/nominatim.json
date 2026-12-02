@@ -1,0 +1,821 @@
+{
+ "Kuranda Range Road, Kuranda, Queensland, Australia": [],
+ "Warrego Highway, Redwood, Queensland, Australia": [],
+ "Brisbane-Beenleigh Road, Edens Landing, Queensland, Australia": [],
+ "Clontarf-Anzac Avenue Road, Kippa-Ring, Queensland, Australia": [],
+ "Redland Sub Arterial Road, Mackenzie, Queensland, Australia": [],
+ "Ipswich-Cunningham Highway Connection Road, Yamanto, Queensland, Australia": [],
+ "Warrego Hwy, Redwood, Queensland, Australia": [],
+ "Kennedy Hwy, Biboohra, Queensland, Australia": [],
+ "Gillies Range Rd, Gadgarra, Queensland, Australia": [
+  {
+   "type": "way",
+   "id": 518955274,
+   "cls": "highway",
+   "kind": "track",
+   "lat": -17.1784862,
+   "lon": 145.6766144,
+   "name": "Gillies Lookout Track"
+  },
+  {
+   "type": "way",
+   "id": 4844839,
+   "cls": "highway",
+   "kind": "primary",
+   "lat": -17.1702124,
+   "lon": 145.6970039,
+   "name": "Gillies Highway"
+  }
+ ],
+ "Gillies Range Rd, Yungaburra, Queensland, Australia": [],
+ "Ingham-Forrest Beacdh Rd, Forrest Beach, Queensland, Australia": [],
+ "Townsville Town Common, Queensland, Australia": [
+  {
+   "type": "relation",
+   "id": 8414484,
+   "cls": "leisure",
+   "kind": "nature_reserve",
+   "lat": -19.2097662,
+   "lon": 146.7424181,
+   "name": "Townsville Town Common Conservation Park"
+  },
+  {
+   "type": "node",
+   "id": 6028666664,
+   "cls": "tourism",
+   "kind": "attraction",
+   "lat": -19.2119417,
+   "lon": 146.7450138,
+   "name": "Townsville Town Common Conservation Park"
+  },
+  {
+   "type": "node",
+   "id": 4247130391,
+   "cls": "tourism",
+   "kind": "attraction",
+   "lat": -19.1952159,
+   "lon": 146.7574913,
+   "name": "Cape Pallarenda Townsville"
+  }
+ ],
+ "Dr George Ellis Dr, Richmond Hill, Queensland, Australia": [],
+ "Dr George Ellis Dr, Columbia, Queensland, Australia": [],
+ "Hanson Rd, Yarwun, Queensland, Australia": [],
+ "Bundaberg-Gin Gin Rd, Maroondan, Queensland, Australia": [],
+ "Bundaberg-Gin Gin Rd, Bullyard, Queensland, Australia": [],
+ "Charlton Esp, Point Vernon, Queensland, Australia": [],
+ "Teewah Beach, Cooloola, Queensland, Australia": [
+  {
+   "type": "way",
+   "id": 1358899189,
+   "cls": "tourism",
+   "kind": "camp_site",
+   "lat": -26.1091869,
+   "lon": 153.1116888,
+   "name": "Teewah Beach Camping Zone 4"
+  }
+ ],
+ "Murgon-Gayndah Rd, Merlwood, Queensland, Australia": [],
+ "Bruce Hwy Eastern Service Rd, Burpengary East, Queensland, Australia": [],
+ "Centenary Hts, Queensland, Australia": [
+  {
+   "type": "relation",
+   "id": 11675722,
+   "cls": "boundary",
+   "kind": "administrative",
+   "lat": -27.586662,
+   "lon": 151.9622833,
+   "name": "Centenary Heights"
+  },
+  {
+   "type": "way",
+   "id": 335725782,
+   "cls": "landuse",
+   "kind": "retail",
+   "lat": -17.0006246,
+   "lon": 145.7340089,
+   "name": "Centenary Heights"
+  }
+ ],
+ "Jamboree Hts, Queensland, Australia": [
+  {
+   "type": "relation",
+   "id": 11675357,
+   "cls": "boundary",
+   "kind": "administrative",
+   "lat": -27.5574149,
+   "lon": 152.9345227,
+   "name": "Jamboree Heights"
+  }
+ ],
+ "Beaudesaert Bypass Rd, Beaudesert, Queensland, Australia": [],
+ "Cunningham Hwy, Fisher Park, Queensland, Australia": [],
+ "Reckumpailla St, Mount Alford, Queensland, Australia": [],
+ "Marchmont Dr, Reeddy Creek, Queensland, Australia": [],
+ "at i, Queensland, Australia": [
+  {
+   "type": "way",
+   "id": 1568390653,
+   "cls": "landuse",
+   "kind": "residential",
+   "lat": -28.0380879,
+   "lon": 153.4056718,
+   "name": "The Lakes at Island Quays"
+  },
+  {
+   "type": "node",
+   "id": 357178367,
+   "cls": "highway",
+   "kind": "bus_stop",
+   "lat": -27.4111779,
+   "lon": 152.959526,
+   "name": "Gilston St at Gilston I, stop 27A"
+  },
+  {
+   "type": "node",
+   "id": 12444174772,
+   "cls": "highway",
+   "kind": "bus_stop",
+   "lat": -27.4594678,
+   "lon": 153.0339569,
+   "name": "Ann Street Stop 216 at Valley Island"
+  }
+ ],
+ "s with Blackall St, Queensland, Australia": [],
+ "Kuranda Range Rd, Kuranda, Queensland, Australia": [],
+ "Oxenford 60D, Queensland, Australia": [
+  {
+   "type": "relation",
+   "id": 9043778,
+   "cls": "boundary",
+   "kind": "administrative",
+   "lat": -27.9015337,
+   "lon": 153.2997577,
+   "name": "Oxenford"
+  }
+ ],
+ "Doolan, Queensland, Australia": [],
+ "Eumundi Noosa Road, Doolan, Queensland, Australia": [],
+ "Flinders Highway, Port Curtis, Queensland, Australia": [],
+ "Lane Cove Tunnel, New South Wales, Australia": [
+  {
+   "type": "way",
+   "id": 173226228,
+   "cls": "highway",
+   "kind": "motorway",
+   "lat": -33.8090755,
+   "lon": 151.1575205,
+   "name": "Lane Cove Tunnel"
+  },
+  {
+   "type": "way",
+   "id": 173226229,
+   "cls": "highway",
+   "kind": "motorway",
+   "lat": -33.8053553,
+   "lon": 151.1514444,
+   "name": "Lane Cove Tunnel"
+  },
+  {
+   "type": "way",
+   "id": 173225439,
+   "cls": "highway",
+   "kind": "motorway",
+   "lat": -33.8123893,
+   "lon": 151.1761597,
+   "name": "Lane Cove Tunnel"
+  }
+ ],
+ "Hume Highway at Sherman Street, Chullora, New South Wales, Australia": [],
+ "Hume Highway at Sherman Street, Greenacre, New South Wales, Australia": [],
+ "Great Western Highway at Charles Hackett Drive, St Marys, New South Wales, Australia": [],
+ "South Dowling Street at Sydney Light Rail Crossing, Surry Hills, New South Wales, Australia": [],
+ "South Western Motorway, Beverly Hills, New South Wales, Australia": [],
+ "South Western Motorway, Narwee, New South Wales, Australia": [],
+ "Woolgoolga Road, Boambee, New South Wales, Australia": [],
+ "Woolgoolga Road, Boambee East, New South Wales, Australia": [],
+ "West Lime Road, Bogan Gate, New South Wales, Australia": [],
+ "West Lime Road, Cooks Myalls, New South Wales, Australia": [],
+ "Allandale Road, Burrungubugge, New South Wales, Australia": [],
+ "Allandale Road, Creel Bay, New South Wales, Australia": [],
+ "Wine Country Drive, Burrungubugge, New South Wales, Australia": [],
+ "Wine Country Drive, Creel Bay, New South Wales, Australia": [],
+ "Remembrance Driveway, Chullora, New South Wales, Australia": [],
+ "Remembrance Driveway, Greenacre, New South Wales, Australia": [],
+ "Oberon Road, Curraweela, New South Wales, Australia": [],
+ "Oberon Road, Gurnang, New South Wales, Australia": [
+  {
+   "type": "way",
+   "id": 1111536674,
+   "cls": "amenity",
+   "kind": "prison",
+   "lat": -34.0112801,
+   "lon": 149.8361799,
+   "name": "Oberon Correctional Centre"
+  }
+ ],
+ "Ilford Sofala Road, Eglington, New South Wales, Australia": [],
+ "Ilford Sofala Road, Ilford, New South Wales, Australia": [],
+ "Kinvara Ridge Road, Knockrow, New South Wales, Australia": [],
+ "Kinvara Ridge Road, Tintenbar, New South Wales, Australia": [],
+ "Southern Feeder Road, Orange, New South Wales, Australia": [],
+ "JALLUKAR, Victoria, Australia": [
+  {
+   "type": "relation",
+   "id": 9216406,
+   "cls": "leisure",
+   "kind": "nature_reserve",
+   "lat": -37.2265795,
+   "lon": 142.7138896,
+   "name": "Jallukar Nature Conservation Reserve"
+  },
+  {
+   "type": "way",
+   "id": 668845759,
+   "cls": "highway",
+   "kind": "unclassified",
+   "lat": -37.2307699,
+   "lon": 142.6985693,
+   "name": "Jallukar North Road"
+  },
+  {
+   "type": "way",
+   "id": 668845760,
+   "cls": "highway",
+   "kind": "unclassified",
+   "lat": -37.2229166,
+   "lon": 142.7029666,
+   "name": "Jallukar North Road"
+  }
+ ],
+ "Beaufort-Skipton Road, LAKE GOLDSMITH, Victoria, Australia": [],
+ "TREWALLA, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 666400079,
+   "cls": "leisure",
+   "kind": "nature_reserve",
+   "lat": -38.3206183,
+   "lon": 141.5200377,
+   "name": "Trewalla H49 Bushland Reserve"
+  },
+  {
+   "type": "way",
+   "id": 666400036,
+   "cls": "leisure",
+   "kind": "nature_reserve",
+   "lat": -38.3424706,
+   "lon": 141.540909,
+   "name": "Trewalla H48 Bushland Reserve"
+  },
+  {
+   "type": "way",
+   "id": 335302579,
+   "cls": "highway",
+   "kind": "unclassified",
+   "lat": -38.3465615,
+   "lon": 141.4806297,
+   "name": "Trewalla Road"
+  }
+ ],
+ "YATPOOL, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 372568933,
+   "cls": "natural",
+   "kind": "scrub",
+   "lat": -34.3581983,
+   "lon": 142.2144347,
+   "name": "Yatpool I6 Bushland Reserve"
+  },
+  {
+   "type": "relation",
+   "id": 9219573,
+   "cls": "leisure",
+   "kind": "nature_reserve",
+   "lat": -34.3608749,
+   "lon": 142.1842356,
+   "name": "Yatpool Flora Reserve"
+  },
+  {
+   "type": "way",
+   "id": 372568931,
+   "cls": "leisure",
+   "kind": "nature_reserve",
+   "lat": -34.366208,
+   "lon": 142.1913985,
+   "name": "Yatpool Tank Bushland Reserve"
+  }
+ ],
+ "BYRNEVILLE, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 336927480,
+   "cls": "highway",
+   "kind": "unclassified",
+   "lat": -36.5016642,
+   "lon": 142.3219314,
+   "name": "Byrneville Road"
+  },
+  {
+   "type": "way",
+   "id": 560212920,
+   "cls": "highway",
+   "kind": "unclassified",
+   "lat": -36.4850958,
+   "lon": 142.3078087,
+   "name": "Byrneville West Road"
+  },
+  {
+   "type": "way",
+   "id": 336928210,
+   "cls": "highway",
+   "kind": "track",
+   "lat": -36.5004826,
+   "lon": 142.2858301,
+   "name": "Byrneville Road"
+  }
+ ],
+ "BATCHICA, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 1453882797,
+   "cls": "highway",
+   "kind": "construction",
+   "lat": -37.7813954,
+   "lon": 144.5412407,
+   "name": "Batchica Street"
+  },
+  {
+   "type": "way",
+   "id": 1241946203,
+   "cls": "highway",
+   "kind": "residential",
+   "lat": -37.781993,
+   "lon": 144.5410666,
+   "name": "Batchica Street"
+  },
+  {
+   "type": "way",
+   "id": 247560618,
+   "cls": "highway",
+   "kind": "unclassified",
+   "lat": -36.1739416,
+   "lon": 142.340078,
+   "name": "Batchica West Road"
+  }
+ ],
+ "FLYNNS CREEK UPPER, Victoria, Australia": [],
+ "Hyland Highway, FLYNNS CREEK UPPER, Victoria, Australia": [],
+ "KARADOC, Victoria, Australia": [
+  {
+   "type": "node",
+   "id": 13415090294,
+   "cls": "railway",
+   "kind": "station",
+   "lat": -34.3217119,
+   "lon": 142.1859007,
+   "name": "Karadoc"
+  },
+  {
+   "type": "relation",
+   "id": 10182588,
+   "cls": "natural",
+   "kind": "wetland",
+   "lat": -34.3780678,
+   "lon": 142.3134149,
+   "name": "Karadoc Swamp"
+  },
+  {
+   "type": "way",
+   "id": 551394283,
+   "cls": "landuse",
+   "kind": "industrial",
+   "lat": -34.3406945,
+   "lon": 142.2835137,
+   "name": "Lindeman's Karadoc Winery"
+  }
+ ],
+ "BOORONGIE NORTH, Victoria, Australia": [],
+ "Mallee Highway, BOORONGIE NORTH, Victoria, Australia": [],
+ "WAGANT, Victoria, Australia": [
+  {
+   "type": "relation",
+   "id": 9209647,
+   "cls": "leisure",
+   "kind": "nature_reserve",
+   "lat": -35.0235625,
+   "lon": 142.4788368,
+   "name": "Wagant I37 Bushland Reserve"
+  },
+  {
+   "type": "relation",
+   "id": 9198578,
+   "cls": "leisure",
+   "kind": "nature_reserve",
+   "lat": -35.1115604,
+   "lon": 142.6072736,
+   "name": "Wagant I129A Bushland Reserve"
+  }
+ ],
+ "DEVLIN BRIDGE, Victoria, Australia": [],
+ "Melba Highway, DEVLIN BRIDGE, Victoria, Australia": [],
+ "BAREP, Victoria, Australia": [],
+ "Murray Valley Highway, BAREP, Victoria, Australia": [],
+ "PEDERICK, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 700068767,
+   "cls": "highway",
+   "kind": "track",
+   "lat": -37.4920433,
+   "lon": 145.6500735,
+   "name": "Pederick Road"
+  }
+ ],
+ "Murray Valley Highway, PEDERICK, Victoria, Australia": [],
+ "PIAMBIE, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 666232742,
+   "cls": "leisure",
+   "kind": "nature_reserve",
+   "lat": -34.8297556,
+   "lon": 143.2671611,
+   "name": "Piambie Bushland Reserve"
+  }
+ ],
+ "Murray Valley Highway, RED BLUFF, Victoria, Australia": [],
+ "MCKENZIE RIVER, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 739795958,
+   "cls": "waterway",
+   "kind": "river",
+   "lat": -37.6196228,
+   "lon": 148.8648242,
+   "name": "McKenzie River"
+  },
+  {
+   "type": "way",
+   "id": 1303681525,
+   "cls": "waterway",
+   "kind": "river",
+   "lat": -37.6035389,
+   "lon": 148.8246277,
+   "name": "Mckenzie River"
+  },
+  {
+   "type": "way",
+   "id": 1303681524,
+   "cls": "waterway",
+   "kind": "stream",
+   "lat": -37.5903182,
+   "lon": 148.8071205,
+   "name": "Mckenzie River"
+  }
+ ],
+ "SILVER CREEK, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 739768004,
+   "cls": "waterway",
+   "kind": "stream",
+   "lat": -37.3606735,
+   "lon": 145.2526716,
+   "name": "Silver Creek"
+  },
+  {
+   "type": "way",
+   "id": 739772206,
+   "cls": "waterway",
+   "kind": "stream",
+   "lat": -37.3639713,
+   "lon": 145.2217245,
+   "name": "Silver Creek"
+  }
+ ],
+ "Stanley Road, SILVER CREEK, Victoria, Australia": [],
+ "Sturt Highway, KARAWINNA, Victoria, Australia": [],
+ "GAMA, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 28884663,
+   "cls": "highway",
+   "kind": "residential",
+   "lat": -37.7993366,
+   "lon": 145.0931921,
+   "name": "Gama Street"
+  },
+  {
+   "type": "way",
+   "id": 438929471,
+   "cls": "highway",
+   "kind": "residential",
+   "lat": -38.1500381,
+   "lon": 145.1672027,
+   "name": "Gama Court"
+  },
+  {
+   "type": "way",
+   "id": 287681254,
+   "cls": "highway",
+   "kind": "unclassified",
+   "lat": -35.59336,
+   "lon": 142.5283567,
+   "name": "Gama South Road"
+  }
+ ],
+ "Sunraysia Highway, GAMA, Victoria, Australia": [],
+ "GYPSUM, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 1423694519,
+   "cls": "natural",
+   "kind": "bare_rock",
+   "lat": -34.5921791,
+   "lon": 142.2204548,
+   "name": "Former gypsum storage"
+  },
+  {
+   "type": "way",
+   "id": 1223820050,
+   "cls": "landuse",
+   "kind": "quarry",
+   "lat": -35.7988017,
+   "lon": 141.9142484,
+   "name": "Browns Gypsum Mine"
+  },
+  {
+   "type": "way",
+   "id": 1050701640,
+   "cls": "landuse",
+   "kind": "quarry",
+   "lat": -34.2263893,
+   "lon": 141.9989807,
+   "name": "Malley Quarry Crushed Rock and Gypsum"
+  }
+ ],
+ "Sunraysia Highway, GYPSUM, Victoria, Australia": [],
+ "BRONZEWING, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 1307177171,
+   "cls": "highway",
+   "kind": "path",
+   "lat": -37.4311332,
+   "lon": 143.9142109,
+   "name": "Bronzewing"
+  },
+  {
+   "type": "relation",
+   "id": 9202439,
+   "cls": "leisure",
+   "kind": "nature_reserve",
+   "lat": -35.2475367,
+   "lon": 142.3239271,
+   "name": "Bronzewing Flora and Fauna Reserve"
+  },
+  {
+   "type": "relation",
+   "id": 9202438,
+   "cls": "leisure",
+   "kind": "nature_reserve",
+   "lat": -35.2072727,
+   "lon": 142.4011418,
+   "name": "Bronzewing Bushland Reserve"
+  }
+ ],
+ "Sunraysia Highway, BRONZEWING, Victoria, Australia": [],
+ "The Avenue of Honour, BACCHUS MARSH, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 613590914,
+   "cls": "shop",
+   "kind": "greengrocer",
+   "lat": -37.6790603,
+   "lon": 144.4555044,
+   "name": "The Fruits of Life"
+  }
+ ],
+ "UT Creek Road, EILDON, Victoria, Australia": [],
+ "GLENVALE, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 1531633534,
+   "cls": "leisure",
+   "kind": "park",
+   "lat": -37.8580645,
+   "lon": 145.0527059,
+   "name": "Glenvale Road Playground"
+  },
+  {
+   "type": "way",
+   "id": 25293866,
+   "cls": "highway",
+   "kind": "residential",
+   "lat": -37.8081559,
+   "lon": 145.2142603,
+   "name": "Glenvale Road"
+  },
+  {
+   "type": "way",
+   "id": 28691193,
+   "cls": "highway",
+   "kind": "residential",
+   "lat": -37.8579157,
+   "lon": 145.0535337,
+   "name": "Glenvale Road"
+  }
+ ],
+ "MOUNT LANGI GHIRAN, Victoria, Australia": [
+  {
+   "type": "node",
+   "id": 1706927538,
+   "cls": "natural",
+   "kind": "peak",
+   "lat": -37.2991878,
+   "lon": 143.1105199,
+   "name": "Mount Langi Ghiran"
+  }
+ ],
+ "LOCHIEL, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 36216756,
+   "cls": "landuse",
+   "kind": "cemetery",
+   "lat": -36.4170722,
+   "lon": 141.9756695,
+   "name": "Lochiel Public Cemetery"
+  },
+  {
+   "type": "way",
+   "id": 28788607,
+   "cls": "highway",
+   "kind": "residential",
+   "lat": -38.0328272,
+   "lon": 145.1104753,
+   "name": "Lochiel Avenue"
+  },
+  {
+   "type": "way",
+   "id": 59339624,
+   "cls": "highway",
+   "kind": "residential",
+   "lat": -37.6518573,
+   "lon": 144.8972952,
+   "name": "Lochiel Court"
+  }
+ ],
+ "DAHLEN, Victoria, Australia": [
+  {
+   "type": "node",
+   "id": 2572393723,
+   "cls": "railway",
+   "kind": "yard",
+   "lat": -36.6468265,
+   "lon": 142.1434951,
+   "name": "Dahlen"
+  },
+  {
+   "type": "way",
+   "id": 36769768,
+   "cls": "highway",
+   "kind": "residential",
+   "lat": -38.0463765,
+   "lon": 145.3291271,
+   "name": "Dahlen Place"
+  },
+  {
+   "type": "way",
+   "id": 112545661,
+   "cls": "highway",
+   "kind": "unclassified",
+   "lat": -36.6391146,
+   "lon": 142.1280815,
+   "name": "Dahlen Quarry Road"
+  }
+ ],
+ "KINIMAKATKA, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 251568968,
+   "cls": "leisure",
+   "kind": "nature_reserve",
+   "lat": -36.3888191,
+   "lon": 141.5956029,
+   "name": "Kinimakatka I52 Bushland Reserve"
+  },
+  {
+   "type": "way",
+   "id": 251569124,
+   "cls": "leisure",
+   "kind": "nature_reserve",
+   "lat": -36.4367525,
+   "lon": 141.5663297,
+   "name": "Kinimakatka I51 Bushland Reserve"
+  },
+  {
+   "type": "way",
+   "id": 899706930,
+   "cls": "highway",
+   "kind": "tertiary",
+   "lat": -36.4009148,
+   "lon": 141.5699325,
+   "name": "Kinimakatka Road"
+  }
+ ],
+ "DRUNG DRUNG SOUTH, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 112548973,
+   "cls": "amenity",
+   "kind": "parking",
+   "lat": -36.7303386,
+   "lon": 142.320851,
+   "name": "Drung Golf Club Parking Area"
+  }
+ ],
+ "Collingwood Street, APOLLO BAY, Victoria, Australia": [],
+ "Benall-Winton-Hume In Ramp On, WINTON, Victoria, Australia": [],
+ "Harding Street at the intersection of  Sydney Road, Coburg, Victoria, Australia": [],
+ "approximately 600 metres West of Sydney Road, Victoria, Australia": [],
+ "Western Ring Road, approximately 600 metres West of Sydney Road, Victoria, Australia": [],
+ "Henty Highway, BYRNEVILLE, Victoria, Australia": [],
+ "Henty Highway, BATCHICA, Victoria, Australia": [],
+ "FLYNNS CREEK, Victoria, Australia": [
+  {
+   "type": "relation",
+   "id": 11692911,
+   "cls": "boundary",
+   "kind": "administrative",
+   "lat": -38.2573005,
+   "lon": 146.6401342,
+   "name": "Flynns Creek"
+  },
+  {
+   "type": "way",
+   "id": 318345866,
+   "cls": "waterway",
+   "kind": "stream",
+   "lat": -38.1536253,
+   "lon": 146.7087944,
+   "name": "Flynns Creek"
+  },
+  {
+   "type": "way",
+   "id": 193798949,
+   "cls": "waterway",
+   "kind": "stream",
+   "lat": -38.2936577,
+   "lon": 146.6209205,
+   "name": "Flynns Creek"
+  }
+ ],
+ "Kulkyne Way, KARADOC, Victoria, Australia": [],
+ "BOORONGIE, Victoria, Australia": [
+  {
+   "type": "way",
+   "id": 229875775,
+   "cls": "leisure",
+   "kind": "nature_reserve",
+   "lat": -35.0704083,
+   "lon": 142.46771,
+   "name": "Boorongie Bushland Reserve"
+  }
+ ],
+ "Princes Highway, MCKENZIE RIVER, Victoria, Australia": [],
+ "Western Highway, MOUNT LANGI GHIRAN, Victoria, Australia": [],
+ "Western Highway, LOCHIEL, Victoria, Australia": [],
+ "Western Highway, DAHLEN, Victoria, Australia": [],
+ "DRUNG DRUNG, Victoria, Australia": [
+  {
+   "type": "relation",
+   "id": 3164948,
+   "cls": "boundary",
+   "kind": "administrative",
+   "lat": -36.7591705,
+   "lon": 142.3217143,
+   "name": "Drung"
+  },
+  {
+   "type": "way",
+   "id": 97057456,
+   "cls": "highway",
+   "kind": "tertiary",
+   "lat": -36.7050164,
+   "lon": 142.3327222,
+   "name": "Drung-Jung Road"
+  },
+  {
+   "type": "way",
+   "id": 1218678687,
+   "cls": "highway",
+   "kind": "unclassified",
+   "lat": -36.6617799,
+   "lon": 142.3308601,
+   "name": "Drung - Jung Road"
+  }
+ ]
+}

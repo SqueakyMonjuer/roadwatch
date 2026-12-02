@@ -1,0 +1,35 @@
+{
+ "_help": "Pin or correct any camera site. Key = record id or exact label (see data/missing-<STATE>.json or the app's camera popup). Give 'pts': [[lat, lon]] for a point, 'lines': [[[lat, lon], ...]] for a road stretch, or corrected 'road' / 'places' / 'kind' to re-run matching.",
+ "Melba Highway, Devlin Bridge": {
+  "near": [
+   -37.3818,
+   145.4737
+  ],
+  "radius": 4000,
+  "note": "Devlin Bridge is not in OpenStreetMap"
+ },
+ "Murray Valley Highway, Barep": {
+  "near": [
+   -36.1968,
+   144.9831
+  ],
+  "radius": 12000,
+  "note": "Barep is not in OpenStreetMap"
+ },
+ "Stanley Road, Silver Creek": {
+  "near": [
+   -36.378,
+   146.727
+  ],
+  "radius": 4000,
+  "note": "Silver Creek locality is not in OpenStreetMap (postcodes-australia.com)"
+ },
+ "Sunraysia Highway, Gypsum": {
+  "near": [
+   -35.29,
+   142.33
+  ],
+  "radius": 10000,
+  "note": "Gypsum is 24 km south of Ouyen (BoM station distance)"
+ }
+}

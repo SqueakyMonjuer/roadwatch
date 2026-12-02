@@ -1,0 +1,55 @@
+# XcodeGen project for the RoadWatch iOS app (AltStore build).
+# CI makes it with:  xcodegen generate  (see .github/workflows/ios.yml)
+name: RoadWatch
+options:
+  bundleIdPrefix: io.github.roadwatch
+  deploymentTarget:
+    iOS: "16.4"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_IDENTITY: ""
+    # Set by CI from the GitHub repository (owner.github.io/repo/)
+    RW_APP_URL: "https://example.github.io/roadwatch/"
+    RW_DOMAIN: "example.github.io"
+targets:
+  RoadWatch:
+    type: application
+    platform: iOS
+    scheme: {}
+    sources:
+      - path: RoadWatch
+        excludes: ["Resources/**", "Info.plist"]
+      - path: RoadWatch/Resources
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.roadwatch.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: RoadWatch/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+    info:
+      path: RoadWatch/Info.plist
+      properties:
+        CFBundleDisplayName: RoadWatch
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIBackgroundModes: [location, audio]
+        UIRequiresFullScreen: false
+        UISupportedInterfaceOrientations:
+          [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad:
+          [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSLocationWhenInUseUsageDescription: RoadWatch uses your location to warn you about cameras and to give directions.
+        NSLocationAlwaysAndWhenInUseUsageDescription: RoadWatch keeps warning you about cameras and giving directions while the screen is off or another app is open.
+        # Service workers and offline storage in the web view need the app's own site to be app-bound.
+        WKAppBoundDomains: [$(RW_DOMAIN)]
+        RWAppURL: $(RW_APP_URL)
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationQueriesSchemes: [comgooglemaps, waze]

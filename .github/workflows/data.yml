@@ -1,0 +1,103 @@
+# Rebuilds the camera data and publishes the app to GitHub Pages.
+# Runs every 6 hours, when the Worker sees a source change (repository_dispatch),
+# when you press "Run workflow", and when app/ or pipeline/ changes.
+name: Camera data + app
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [refresh]
+  push:
+    branches: [main]
+    paths: ["app/**", "pipeline/**", "ios/altstore.json", ".github/workflows/data.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: camera-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the currently published site (previous data)
+        run: |
+          mkdir -p site
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git clone --depth 1 --branch gh-pages "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" prev-site
+            cp -r prev-site/data site/ 2>/dev/null || true
+            rm -rf prev-site
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          pip install -q -r pipeline/requirements.txt
+
+      - id: week
+        run: echo "w=$(date +%G-%V)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache OpenStreetMap indices (weekly)
+        uses: actions/cache@v4
+        with:
+          path: build/osm/*.pkl
+          key: osm-index-v1-${{ steps.week.outputs.w }}
+          restore-keys: osm-index-v1-
+
+      - name: Cache last good source records
+        uses: actions/cache@v4
+        with:
+          path: |
+            build/records-prev.json
+            build/raw/sources.json
+          key: records-${{ github.run_id }}
+          restore-keys: records-
+
+      - name: Build OSM indices when missing or older than a week
+        working-directory: pipeline
+        run: |
+          for s in QLD NSW VIC; do
+            if [ ! -f ../build/osm/$s.pkl ] || [ "$(find ../build/osm/$s.pkl -mtime +7)" ]; then
+              python run.py osm $s
+            fi
+          done
+          rm -f ../build/osm/*.osm.pbf
+
+      - name: Fetch, parse and locate cameras
+        working-directory: pipeline
+        env:
+          RW_OUT: ${{ github.workspace }}/site/data
+          RW_USER_AGENT: "RoadWatchDataBot/1.0 (+https://github.com/${{ github.repository }})"
+        run: python run.py cameras
+
+      - name: Assemble site
+        run: |
+          node tools/gen-sw.mjs
+          cp -r app/* site/
+          # AltStore source for the iOS app (written by the iOS workflow)
+          [ -f ios/altstore.json ] && cp ios/altstore.json site/ || true
+          touch site/.nojekyll
+          date -u +%Y-%m-%dT%H:%M:%SZ > site/data/built.txt
+
+      - name: Publish to gh-pages
+        run: |
+          cd site
+          git init -q -b gh-pages
+          git config user.name "roadwatch-bot"
+          git config user.email "roadwatch-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publish $(date -u +%F' '%H:%M) UTC"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" gh-pages

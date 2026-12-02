@@ -1,0 +1,26 @@
+name = "roadwatch"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Hourly clean-up of expired reports.
+[triggers]
+crons = ["7 * * * *"]
+
+[vars]
+# Fill these in (see README):
+GITHUB_REPO = "YOUR-GITHUB-NAME/roadwatch"
+PAGES_URL = "https://YOUR-GITHUB-NAME.github.io/roadwatch"
+# Comma separated list of allowed web origins, or * for any.
+ALLOW_ORIGIN = "https://YOUR-GITHUB-NAME.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "roadwatch"
+database_id = "PASTE-ID-FROM-wrangler-d1-create"
+
+# Secrets (set with `npx wrangler secret put NAME`):
+#   GH_TOKEN     fine-grained GitHub token, this repo only, "Contents: read and write" (starts rebuilds)
+#   QLD_API_KEY  your own QLDTraffic key (the shared public key is often over its limit)
+#   NSW_API_KEY  free key from opendata.transport.nsw.gov.au (Live Traffic hazards)
+#   VIC_API_KEY  free key from opendata.transport.vic.gov.au (Unplanned disruptions - road)
+#   SALT         any random text (used to anonymise reporter IPs)
