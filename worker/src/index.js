@@ -260,9 +260,18 @@ async function vicIncidents(env) {
     const r = await fetch(`https://api.opendata.transport.vic.gov.au/api/opendata/roads/disruptions/unplanned/v3?page=${page}&limit=500`, {
       headers: { KeyID: env.VIC_API_KEY, Accept: "application/json", "User-Agent": UA },
     });
-    if (!r.ok) break;
+    // Page 1 fails: report it. A bad key must not look like "no incidents".
+    if (!r.ok) {
+      if (page === 1) throw new Error(`VIC HTTP ${r.status}`);
+      break;
+    }
     const j = await r.json();
-    const feats = (j.data && j.data.features) || j.features || [];
+    const feats = (j.data && j.data.features) || j.features;
+    // Unknown response shape: report its top-level keys, so the parser can be fixed.
+    if (!Array.isArray(feats)) {
+      if (page === 1) throw new Error("VIC unexpected response, keys: " + Object.keys(j || {}).join(","));
+      break;
+    }
     for (const f of feats) {
       const p = f.properties || {};
       const pt = geomPoint(f.geometry);
