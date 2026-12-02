@@ -225,7 +225,8 @@ async function qldIncidents(env) {
 }
 
 async function nswIncidents(env) {
-  if (!env.NSW_API_KEY) return [];
+  // No key: report it, so the status does not look like "ok, nothing there".
+  if (!env.NSW_API_KEY) throw new Error("NSW_API_KEY not set");
   const kinds = ["incident", "roadwork", "fire", "flood", "majorevent", "alpine"];
   const all = await Promise.all(kinds.map(async (k) => {
     const r = await fetch(`https://api.transport.nsw.gov.au/v1/live/hazards/${k}/open`, {
@@ -252,7 +253,8 @@ async function nswIncidents(env) {
 }
 
 async function vicIncidents(env) {
-  if (!env.VIC_API_KEY) return [];
+  // No key: report it, so the status does not look like "ok, nothing there".
+  if (!env.VIC_API_KEY) throw new Error("VIC_API_KEY not set");
   const out = [];
   for (let page = 1; page <= 5; page++) {
     const r = await fetch(`https://api.opendata.transport.vic.gov.au/api/opendata/roads/disruptions/unplanned/v3?page=${page}&limit=500`, {
@@ -321,7 +323,8 @@ async function qldWebcams(env) {
 }
 
 async function nswWebcams(env) {
-  if (!env.NSW_API_KEY) return [];
+  // No key: report it, so the status does not look like "ok, nothing there".
+  if (!env.NSW_API_KEY) throw new Error("NSW_API_KEY not set");
   const r = await fetch("https://api.transport.nsw.gov.au/v1/live/cameras", {
     headers: { Authorization: `apikey ${env.NSW_API_KEY}`, Accept: "application/json", "User-Agent": UA },
   });
