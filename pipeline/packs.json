@@ -1,0 +1,59 @@
+{
+ "tag": "packs-20261202-0331",
+ "repo": "SqueakyMonjuer/roadwatch",
+ "built": "2026-12-02T03:31:52+00:00",
+ "base": "https://github.com/SqueakyMonjuer/roadwatch/releases/download/packs-20261202-0331/",
+ "states": {
+  "QLD": {
+   "tiles": {
+    "file": "tiles-QLD.pmtiles",
+    "bytes": 550462146,
+    "sha256": "3ead482b5077e3bf3e8a3d0a00f6104d5a14fabe0efdf868830e93f337a55146"
+   },
+   "graph": {
+    "file": "graph-QLD.bin",
+    "bytes": 46266344,
+    "sha256": "81770d1e7c317e7f31cc7f8f349e529295bcc64b98d1de8f952cc523e08dd72a"
+   },
+   "places": {
+    "file": "places-QLD.json",
+    "bytes": 7885337,
+    "sha256": "4537d8164910fb63a9b898b20f3cafa53a4862594c9f153ecd1a0f679789901a"
+   }
+  },
+  "NSW": {
+   "tiles": {
+    "file": "tiles-NSW.pmtiles",
+    "bytes": 723473205,
+    "sha256": "96a6b6392c306985eac593e4a7db3622abec0b93b5e488a1d7e7e168c2f4c196"
+   },
+   "graph": {
+    "file": "graph-NSW.bin",
+    "bytes": 61647200,
+    "sha256": "fc9c62387dad90045fa261bd0742f6ca3f8b744ad97cd4c38625b01b24595b5a"
+   },
+   "places": {
+    "file": "places-NSW.json",
+    "bytes": 11037238,
+    "sha256": "4a97c2a02b37ecb0460870f9269d5da61b04470b1cac129284c9129145590672"
+   }
+  },
+  "VIC": {
+   "tiles": {
+    "file": "tiles-VIC.pmtiles",
+    "bytes": 523338868,
+    "sha256": "c87fb15773e541f73ea52df8ccbae62f67951ddbb5ddfe073fc0d4513d6945d6"
+   },
+   "graph": {
+    "file": "graph-VIC.bin",
+    "bytes": 56267196,
+    "sha256": "e9f53e0f2a30900cbb0ca3bc8212e5d9ebce452b2a5f0bb8886d66d91feb974a"
+   },
+   "places": {
+    "file": "places-VIC.json",
+    "bytes": 10009499,
+    "sha256": "e0a27564f1f012660bdf9c540e535e172865aa442ac8ebb1e5987a326f0d43c2"
+   }
+  }
+ }
+}
