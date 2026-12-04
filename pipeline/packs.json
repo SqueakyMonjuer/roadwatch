@@ -1,58 +1,58 @@
 {
- "tag": "packs-20261202-0331",
+ "tag": "packs-20261204-0927",
  "repo": "SqueakyMonjuer/roadwatch",
- "built": "2026-12-02T03:31:52+00:00",
- "base": "https://github.com/SqueakyMonjuer/roadwatch/releases/download/packs-20261202-0331/",
+ "built": "2026-12-04T09:27:32+00:00",
+ "base": "https://github.com/SqueakyMonjuer/roadwatch/releases/download/packs-20261204-0927/",
  "states": {
   "QLD": {
    "tiles": {
     "file": "tiles-QLD.pmtiles",
-    "bytes": 550462146,
-    "sha256": "3ead482b5077e3bf3e8a3d0a00f6104d5a14fabe0efdf868830e93f337a55146"
+    "bytes": 550554978,
+    "sha256": "ec1a207fe38ca763616163d88c11afaff5b5b153af33f8db2c45da642b9c35d6"
    },
    "graph": {
     "file": "graph-QLD.bin",
-    "bytes": 46266344,
-    "sha256": "81770d1e7c317e7f31cc7f8f349e529295bcc64b98d1de8f952cc523e08dd72a"
+    "bytes": 48865772,
+    "sha256": "42562db1d3ab0ee82dc7405e909f2ddf4c6ee9190fbb05f265993c1e631562b2"
    },
    "places": {
     "file": "places-QLD.json",
-    "bytes": 7885337,
-    "sha256": "4537d8164910fb63a9b898b20f3cafa53a4862594c9f153ecd1a0f679789901a"
+    "bytes": 8301667,
+    "sha256": "7a6488ff578ac79921228e8cee20e1324a2340c747eaf2d8dbcbf35b3c5e962b"
    }
   },
   "NSW": {
    "tiles": {
     "file": "tiles-NSW.pmtiles",
-    "bytes": 723473205,
-    "sha256": "96a6b6392c306985eac593e4a7db3622abec0b93b5e488a1d7e7e168c2f4c196"
+    "bytes": 723705961,
+    "sha256": "fb97de087da97b9c052be4bbffa52ece580da508799d24aa593bcee448c33263"
    },
    "graph": {
     "file": "graph-NSW.bin",
-    "bytes": 61647200,
-    "sha256": "fc9c62387dad90045fa261bd0742f6ca3f8b744ad97cd4c38625b01b24595b5a"
+    "bytes": 75414576,
+    "sha256": "6fee0e55bb8b36917b0d54acc6fcbcfd139169a401758a047f76483c0f2ccb3d"
    },
    "places": {
     "file": "places-NSW.json",
-    "bytes": 11037238,
-    "sha256": "4a97c2a02b37ecb0460870f9269d5da61b04470b1cac129284c9129145590672"
+    "bytes": 13300242,
+    "sha256": "d6ef2e4bb064ec4d87e1cf02db0fbe408ff7b2307e27552c2f5835fca7f94425"
    }
   },
   "VIC": {
    "tiles": {
     "file": "tiles-VIC.pmtiles",
-    "bytes": 523338868,
-    "sha256": "c87fb15773e541f73ea52df8ccbae62f67951ddbb5ddfe073fc0d4513d6945d6"
+    "bytes": 523547498,
+    "sha256": "37116ea358106af39e4a94b7305c10a5fdacd1575ba465c727fc4b0fd627100e"
    },
    "graph": {
     "file": "graph-VIC.bin",
-    "bytes": 56267196,
-    "sha256": "e9f53e0f2a30900cbb0ca3bc8212e5d9ebce452b2a5f0bb8886d66d91feb974a"
+    "bytes": 68326168,
+    "sha256": "47efd20595a0cc2fb2e2f6fab9ad565233bd905227e7b3023c52bc391d45e22d"
    },
    "places": {
     "file": "places-VIC.json",
-    "bytes": 10009499,
-    "sha256": "e0a27564f1f012660bdf9c540e535e172865aa442ac8ebb1e5987a326f0d43c2"
+    "bytes": 11793317,
+    "sha256": "6cfbfb84ce6408c33635bb58d172b593bf0a5171aef45d261641dd88c5ce1180"
    }
   }
  }
