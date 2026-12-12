@@ -1,0 +1,290 @@
+{
+ "generated": "2026-12-12T09:49:50+00:00",
+ "types": {
+  "fixed_speed": [
+   "Fixed speed camera",
+   "point"
+  ],
+  "red_light": [
+   "Red light camera",
+   "point"
+  ],
+  "red_light_speed": [
+   "Red light and speed camera",
+   "point"
+  ],
+  "average_speed": [
+   "Average speed zone",
+   "zone"
+  ],
+  "mobile_speed": [
+   "Mobile speed camera road",
+   "zone"
+  ],
+  "trailer": [
+   "Speed camera trailer site",
+   "zone"
+  ],
+  "school_trailer": [
+   "School zone camera",
+   "zone"
+  ],
+  "roadworks_camera": [
+   "Roadworks speed camera",
+   "zone"
+  ],
+  "tunnel_speed": [
+   "Tunnel speed cameras",
+   "zone"
+  ],
+  "phone_seatbelt": [
+   "Phone and seatbelt camera",
+   "point"
+  ],
+  "phone_seatbelt_road": [
+   "Phone and seatbelt camera road",
+   "zone"
+  ]
+ },
+ "source_names": {
+  "qld_fixed_html": "Qld Government: fixed, red light and point-to-point camera list",
+  "qld_mobile_csv": "Qld Open Data: active mobile speed camera sites",
+  "qld_trailer_csv": "Qld Open Data: road safety camera trailer sites",
+  "qld_rti_pdf": "TMR RTI release 5795: camera site register",
+  "nsw_fixed_pdf": "Transport for NSW: fixed speed camera locations",
+  "nsw_fixed_csv": "TfNSW Open Data: fixed speed cameras (GPS)",
+  "nsw_school_pdf": "Transport for NSW: fixed speed cameras in school zones",
+  "nsw_avg_pdf": "Transport for NSW: average speed camera sections",
+  "nsw_rlsc_pdf": "Transport for NSW: red-light speed camera locations",
+  "nsw_rlsc_csv": "TfNSW Open Data: red-light speed cameras (GPS)",
+  "nsw_mobile_pdf": "Transport for NSW: mobile speed camera locations",
+  "nsw_mobile_csv": "TfNSW Open Data: mobile speed camera locations",
+  "vic_mobile_xlsx": "Victoria: approved mobile camera locations",
+  "vic_dds_xlsx": "Victoria: mobile phone and seatbelt camera locations",
+  "vic_fixed_xlsx": "Victoria: fixed camera locations",
+  "osm": "OpenStreetMap contributors"
+ },
+ "sources": {
+  "qld_fixed_html": {
+   "state": "QLD",
+   "url": "https://www.qld.gov.au/transport/safety/fines/speed/location",
+   "fetched": "2026-12-12T09:43:12+00:00",
+   "ok": true,
+   "error": null,
+   "manual": null,
+   "last_modified": null
+  },
+  "qld_mobile_csv": {
+   "state": "QLD",
+   "url": "https://open-crime-data.s3-ap-southeast-2.amazonaws.com/Crime%20Statistics/QPSActive_parkedMSCamera.csv",
+   "fetched": "2026-12-12T09:43:14+00:00",
+   "ok": true,
+   "error": null,
+   "manual": null,
+   "last_modified": "Sun, 05 Jul 2026 23:41:57 GMT"
+  },
+  "qld_trailer_csv": {
+   "state": "QLD",
+   "url": "https://open-crime-data.s3-ap-southeast-2.amazonaws.com/Crime%20Statistics/RSCT_sites.csv",
+   "fetched": "2026-12-12T09:43:14+00:00",
+   "ok": true,
+   "error": null,
+   "manual": null,
+   "last_modified": "Tue, 17 Mar 2026 05:45:27 GMT"
+  },
+  "qld_rti_pdf": {
+   "state": "QLD",
+   "url": "https://www.tmr.qld.gov.au/_/media/aboutus/rti/disclog/2025/rti-5795---released.pdf",
+   "fetched": "2026-12-12T09:43:16+00:00",
+   "ok": true,
+   "error": null,
+   "manual": null,
+   "last_modified": "Fri, 16 Jan 2026 01:56:13 GMT"
+  },
+  "nsw_fixed_csv": {
+   "state": "NSW",
+   "url": "https://opendata.transport.nsw.gov.au/data/dataset/fb34bd89-443a-448c-a4a5-7c8caab70c44/resource/bcf2f6f4-ecfb-40e1-a807-0d5eb5f51507/download/fixed-speed-cameras_1.csv",
+   "fetched": "2026-12-12T09:43:17+00:00",
+   "ok": true,
+   "error": null,
+   "manual": null,
+   "last_modified": "Mon, 21 Aug 2023 09:06:01 GMT"
+  },
+  "nsw_rlsc_csv": {
+   "state": "NSW",
+   "url": "https://opendata.transport.nsw.gov.au/data/dataset/fb34bd89-443a-448c-a4a5-7c8caab70c44/resource/debd70a9-f9f4-471c-81ae-c84098576ea6/download/red-light-speed-cameras_1.csv",
+   "fetched": "2026-12-12T09:43:17+00:00",
+   "ok": true,
+   "error": null,
+   "manual": null,
+   "last_modified": "Mon, 21 Aug 2023 09:06:02 GMT"
+  },
+  "nsw_mobile_csv": {
+   "state": "NSW",
+   "url": "https://opendata.transport.nsw.gov.au/data/dataset/fb34bd89-443a-448c-a4a5-7c8caab70c44/resource/b4e0c74e-10a6-48e8-8421-2cd0294af6ae/download/mobile-speed-camera-locations-january-2022.csv",
+   "fetched": "2026-12-12T09:43:18+00:00",
+   "ok": true,
+   "error": null,
+   "manual": null,
+   "last_modified": "Mon, 21 Aug 2023 09:06:03 GMT"
+  },
+  "nsw_fixed_pdf": {
+   "state": "NSW",
+   "url": "manual/crs_fixed_speed_cameras.pdf",
+   "fetched": "2026-12-12T09:43:30+00:00",
+   "ok": true,
+   "error": null,
+   "manual": true,
+   "last_modified": null
+  },
+  "nsw_rlsc_pdf": {
+   "state": "NSW",
+   "url": "manual/crs_red_light_speed_cameras_3.pdf",
+   "fetched": "2026-12-12T09:44:06+00:00",
+   "ok": true,
+   "error": null,
+   "manual": true,
+   "last_modified": null
+  },
+  "nsw_mobile_pdf": {
+   "state": "NSW",
+   "url": "manual/crs_mobile_speed_cameras_4.pdf",
+   "fetched": "2026-12-12T09:44:18+00:00",
+   "ok": true,
+   "error": null,
+   "manual": true,
+   "last_modified": null
+  },
+  "vic_mobile_xlsx": {
+   "state": "VIC",
+   "url": "https://www.vic.gov.au/sites/default/files/2026-12/Mobile-Camera-Locations-December-2026.xlsx",
+   "fetched": "2026-12-12T09:44:21+00:00",
+   "ok": true,
+   "error": null,
+   "manual": null,
+   "last_modified": "Fri, 11 Dec 2026 04:00:42 GMT"
+  },
+  "vic_dds_xlsx": {
+   "state": "VIC",
+   "url": "https://www.vic.gov.au/sites/default/files/2026-11/DDS_camera_locations_December-2026.xlsx",
+   "fetched": "2026-12-12T09:44:21+00:00",
+   "ok": true,
+   "error": null,
+   "manual": null,
+   "last_modified": "Mon, 30 Nov 2026 04:36:51 GMT"
+  },
+  "vic_fixed_xlsx": {
+   "state": "VIC",
+   "url": "https://www.vic.gov.au/sites/default/files/2023-03/fixed-camera-locations-january-2023.xlsx",
+   "fetched": "2026-12-12T09:44:23+00:00",
+   "ok": true,
+   "error": null,
+   "manual": null,
+   "last_modified": "Thu, 09 Mar 2023 07:41:46 GMT"
+  },
+  "nsw_school_pdf": {
+   "state": "NSW",
+   "url": "manual/Fixed speed cameras - school zones.pdf",
+   "fetched": "2026-12-12T09:43:42+00:00",
+   "ok": true,
+   "error": null,
+   "manual": true,
+   "last_modified": null
+  },
+  "nsw_avg_pdf": {
+   "state": "NSW",
+   "url": "manual/crs_average_speed_cameras_map_1.pdf",
+   "fetched": "2026-12-12T09:43:54+00:00",
+   "ok": true,
+   "error": null,
+   "manual": true,
+   "last_modified": null
+  }
+ },
+ "states": {
+  "QLD": {
+   "file": "cameras-QLD.json",
+   "v": "b00989dcf32a",
+   "bytes": 845135,
+   "points": 269,
+   "zones": 3001,
+   "missing": 0
+  },
+  "NSW": {
+   "file": "cameras-NSW.json",
+   "v": "34f5a7736004",
+   "bytes": 1239776,
+   "points": 763,
+   "zones": 3306,
+   "missing": 0
+  },
+  "VIC": {
+   "file": "cameras-VIC.json",
+   "v": "267baad260e5",
+   "bytes": 714295,
+   "points": 559,
+   "zones": 2443,
+   "missing": 2
+  }
+ },
+ "packs": {
+  "tag": "packs-20261204-0927",
+  "repo": "SqueakyMonjuer/roadwatch",
+  "built": "2026-12-04T09:27:32+00:00",
+  "base": "https://github.com/SqueakyMonjuer/roadwatch/releases/download/packs-20261204-0927/",
+  "states": {
+   "QLD": {
+    "tiles": {
+     "file": "tiles-QLD.pmtiles",
+     "bytes": 550554978,
+     "sha256": "ec1a207fe38ca763616163d88c11afaff5b5b153af33f8db2c45da642b9c35d6"
+    },
+    "graph": {
+     "file": "graph-QLD.bin",
+     "bytes": 48865772,
+     "sha256": "42562db1d3ab0ee82dc7405e909f2ddf4c6ee9190fbb05f265993c1e631562b2"
+    },
+    "places": {
+     "file": "places-QLD.json",
+     "bytes": 8301667,
+     "sha256": "7a6488ff578ac79921228e8cee20e1324a2340c747eaf2d8dbcbf35b3c5e962b"
+    }
+   },
+   "NSW": {
+    "tiles": {
+     "file": "tiles-NSW.pmtiles",
+     "bytes": 723705961,
+     "sha256": "fb97de087da97b9c052be4bbffa52ece580da508799d24aa593bcee448c33263"
+    },
+    "graph": {
+     "file": "graph-NSW.bin",
+     "bytes": 75414576,
+     "sha256": "6fee0e55bb8b36917b0d54acc6fcbcfd139169a401758a047f76483c0f2ccb3d"
+    },
+    "places": {
+     "file": "places-NSW.json",
+     "bytes": 13300242,
+     "sha256": "d6ef2e4bb064ec4d87e1cf02db0fbe408ff7b2307e27552c2f5835fca7f94425"
+    }
+   },
+   "VIC": {
+    "tiles": {
+     "file": "tiles-VIC.pmtiles",
+     "bytes": 523547498,
+     "sha256": "37116ea358106af39e4a94b7305c10a5fdacd1575ba465c727fc4b0fd627100e"
+    },
+    "graph": {
+     "file": "graph-VIC.bin",
+     "bytes": 68326168,
+     "sha256": "47efd20595a0cc2fb2e2f6fab9ad565233bd905227e7b3023c52bc391d45e22d"
+    },
+    "places": {
+     "file": "places-VIC.json",
+     "bytes": 11793317,
+     "sha256": "6cfbfb84ce6408c33635bb58d172b593bf0a5171aef45d261641dd88c5ce1180"
+    }
+   }
+  }
+ },
+ "v": "72f8749cda43"
+}
