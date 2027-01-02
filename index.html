@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RoadWatch">
+  <meta name="theme-color" content="#0b1220">
+  <title>RoadWatch</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="vendor/maplibre-gl.js"></script>
+  <script src="vendor/pmtiles.js"></script>
+  <script src="vendor/basemaps.js"></script>
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- next manoeuvre -->
+  <div id="maneuver" class="card hidden">
+    <div class="mv-main">
+      <div id="mv-icon" class="mv-icon"></div>
+      <div class="mv-text">
+        <div id="mv-dist" class="mv-dist"></div>
+        <div id="mv-name" class="mv-name"></div>
+      </div>
+    </div>
+    <div id="mv-then" class="mv-then hidden"></div>
+  </div>
+
+  <!-- camera / hazard warning -->
+  <div id="alert" class="hidden">
+    <div id="al-badge" class="al-badge"></div>
+    <div class="al-text"><div id="al-title" class="al-title"></div><div id="al-sub" class="al-sub"></div></div>
+    <div id="al-dist" class="al-dist"></div>
+  </div>
+
+  <!-- speed + limit -->
+  <div id="speedo">
+    <div id="speed" class="speed"><span id="speed-n">–</span><small>km/h</small></div>
+    <div id="limit" class="limit hidden"><span id="limit-n"></span></div>
+  </div>
+
+  <!-- right-side buttons -->
+  <div id="fabs">
+    <button id="btn-menu" class="fab" aria-label="Menu">☰</button>
+    <button id="btn-mute" class="fab" aria-label="Mute">🔊</button>
+    <button id="btn-center" class="fab hide-following" aria-label="Recentre">◎</button>
+    <button id="btn-report" class="fab fab-big" aria-label="Report">＋</button>
+  </div>
+
+  <!-- bottom bar -->
+  <div id="bottom">
+    <button id="btn-search" class="search-pill">🔍 <span>Where to?</span></button>
+    <div id="trip" class="trip hidden">
+      <div class="trip-stats"><b id="trip-eta"></b><span id="trip-rem"></span></div>
+      <button id="btn-route-info" class="pill">Route</button>
+      <button id="btn-end" class="pill danger">End</button>
+    </div>
+  </div>
+
+  <div id="status-dot" title="Connection"></div>
+  <div id="toast" class="hidden"></div>
+
+  <!-- bottom sheet for menus -->
+  <div id="sheet-bg" class="hidden"></div>
+  <div id="sheet" class="hidden" role="dialog">
+    <div class="sheet-head"><b id="sheet-title"></b><button id="sheet-close" aria-label="Close">✕</button></div>
+    <div id="sheet-body"></div>
+  </div>
+
+  <!-- first tap: unlocks sound and GPS (iPhone needs a tap) -->
+  <div id="start">
+    <div class="start-box">
+      <div class="logo">🛣️</div>
+      <h1>RoadWatch</h1>
+      <p>Speed, red light, mobile and phone cameras for Queensland, NSW and Victoria, with offline maps and voice directions.</p>
+      <button id="btn-start" class="big">Start</button>
+      <p id="start-status" class="small"></p>
+      <p class="small muted">Keep the phone in a mount. The app warns while it is open on screen.</p>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

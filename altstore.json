@@ -1,0 +1,41 @@
+{
+  "name": "RoadWatch",
+  "identifier": "io.github.roadwatch.source",
+  "subtitle": "Camera warnings and offline directions",
+  "description": "Camera warnings (fixed, red light, mobile, average speed, phone and seatbelt) for Queensland, NSW and Victoria from the official government lists, offline maps and spoken directions with banned turns, live incidents and driver reports. Keeps warning with the screen off.",
+  "iconURL": "https://squeakymonjuer.github.io/roadwatch/icons/icon-512.png",
+  "website": "https://squeakymonjuer.github.io/roadwatch/",
+  "tintColor": "#f97316",
+  "apps": [
+    {
+      "name": "RoadWatch",
+      "bundleIdentifier": "io.github.roadwatch.app",
+      "developerName": "RoadWatch",
+      "subtitle": "Camera warnings and offline directions",
+      "localizedDescription": "Camera warnings (fixed, red light, mobile, average speed, phone and seatbelt) for Queensland, NSW and Victoria from the official government lists, offline maps and spoken directions with banned turns, live incidents and driver reports. Keeps warning with the screen off.",
+      "iconURL": "https://squeakymonjuer.github.io/roadwatch/icons/icon-512.png",
+      "tintColor": "#f97316",
+      "category": "navigation",
+      "screenshotURLs": [],
+      "versions": [
+        {
+          "version": "1.0.1",
+          "buildVersion": "1",
+          "date": "2026-12-02T03:32:10Z",
+          "localizedDescription": "Build 1",
+          "downloadURL": "https://github.com/SqueakyMonjuer/roadwatch/releases/download/ios-v1.0.1/RoadWatch.ipa",
+          "size": 147847,
+          "minOSVersion": "16.4"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocationWhenInUseUsageDescription": "RoadWatch uses your location to warn you about cameras and to give directions.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "RoadWatch keeps warning you about cameras and giving directions while the screen is off or another app is open."
+        }
+      }
+    }
+  ],
+  "news": []
+}
